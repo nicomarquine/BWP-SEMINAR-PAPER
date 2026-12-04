@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        header {
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }    
+        nav {
+            display: flex;
+            margin-top: 10px;
+        }
+        nav a {
+            display: inline-block;
+            padding: 5px 15px;
+            border: 1px solid #777;
+            text-decoration: underline;
+            color: blue;
+            margin-right: -1px;
+            background-color: #fff;
+        }
+        .calculator-card {
+            border: 1px solid #ccc;
+            padding: 20px;
+            width: 300px;
+            margin-top: 20px;
+        }
+        .result {
+            font-size: 20px;
+            font-weight: bold;
+            color: blue;
+            margin-bottom: 15px;
+        }
+        .field {
+            margin-bottom: 10px;
+        }
+        footer {
+            border-top: 1px solid #000;
+            text-align: center;
+            padding: 10px;
+            margin-top: 30px;
+        }
+
+        .site-nav { grid-area: nav; background-color: #eee; }
+        .site-nav a { margin-right: 15px; text-decoration: none; color: blue; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="https://keystoneacademic-res.cloudinary.com/image/upload/element/23/233511_aspira_university1.png" width="225">
+        <nav>
+            <a href="js.html">JS</a>
+            <a href="jsExample.html">JS Examples</a>
+            <a href="calculator.html">Calculator</a>
+            <a href="css/css.html">CSS</a>
+            <a href="grid.html">Grid</a>
+        </nav>
+    </header>
+
+    <h2>Calculator</h2>
+
+    <div class="calculator-card">
+        <div class="result" id="calcResult">Result: 0</div>
+
+        <div class="field">
+            <input type="number" id="num1" placeholder="First number">
+        </div>
+
+        <div class="field">
+            <select id="operation">
+                <option value="add">+</option>
+                <option value="subtract">-</option>
+                <option value="multiply">*</option>
+                <option value="divide">/</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <input type="number" id="num2" placeholder="Second number">
+        </div>
+
+        <button onclick="calculate()">Calculate</button>
+    </div>
+
+    <footer>
+        &copy; Nicolas Marquine
+    </footer>
+
+    <script>
+        function calculate() {
+            const val1 = parseFloat(document.getElementById('num1').value);
+            const val2 = parseFloat(document.getElementById('num2').value);
+            const operation = document.getElementById('operation').value;
+            const resultDiv = document.getElementById('calcResult');
+
+            if (isNaN(val1) || isNaN(val2)) {
+                resultDiv.textContent = 'Please enter valid numbers!';
+                return;
+            }
+
+            let result = 0;
+            switch (operation) {
+                case 'add':
+                    result = val1 + val2;
+                    break;
+                case 'subtract':
+                    result = val1 - val2;
+                    break;
+                case 'multiply':
+                    result = val1 * val2;
+                    break;
+                case 'divide':
+                    if (val2 === 0) {
+                        resultDiv.textContent = 'Cannot divide by zero!';
+                        return;
+                    }
+                    result = val1 / val2;
+                    break;
+            }
+
+            resultDiv.textContent = 'Result: ' + result;
+        }
+    </script>
+</body>
+</html>

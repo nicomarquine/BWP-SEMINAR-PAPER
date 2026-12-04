@@ -1,0 +1,97 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;  
+}
+
+nav {
+    display: flex;
+    margin-top: 10px;
+}
+
+nav a {
+    display: inline-block;
+    padding: 5px 15px;
+    border: 1px solid #777;
+    text-decoration: underline;
+    color: blue;
+    margin-right: -1px;
+    background-color: #fff;
+}
+
+table, th, td{
+    border: 1px, solid, black;
+}
+
+table{
+    border-collapse: collapse;
+    width: 100%;
+}
+
+p {
+    font-size: 16px;
+    color: #333333;
+}
+
+footer {
+    border-top: 1px solid #000;
+    text-align: center;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+#anchor {
+    background-color: #f4f4f4;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.highlight {
+    background-color: yellow;
+    font-weight: bold;
+}
+
+a:hover {
+    color: red;
+    text-decoration: underline;
+}
+
+.flex-container {
+    display: flex;
+    gap: 15px;
+}
+
+.flex-container > div {
+    flex: 1;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+        'header header'
+        'nav nav'
+        'content sidebar'
+        'footer footer';
+    grid-gap: 10px;
+    border: 1px solid #000;
+    padding: 10px;
+}
+
+.grid-container > div, .grid-container > header, .grid-container > nav, .grid-container > footer, .grid-container > aside {
+    border: 1px solid #000;
+    padding: 15px;
+}
+
+.site-header { grid-area: header; font-size: 24px; font-weight: bold; }
+.site-nav { grid-area: nav; background-color: #eee; }
+.site-nav a { margin-right: 15px; text-decoration: none; color: blue; }
+.main-content { grid-area: content; }
+.sidebar { grid-area: sidebar; }
+.site-footer { grid-area: footer; text-align: center; }
